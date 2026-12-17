@@ -1,0 +1,2 @@
+This is my code from my honors thesis project at my undergrad, Emory university, which was a pretty fun project making a SC map solver for periodic combs. Its pretty original, I haven't seen any work done on SC maps for this kind of domain before, so figured I'd upload it. I'm pretty sure I have uploaded the minimum number of files to get the full solver working. A mini version is available in the appendix of my dissertation: https://etd.library.emory.edu/concern/etds/h702q7990?locale=en.
+
