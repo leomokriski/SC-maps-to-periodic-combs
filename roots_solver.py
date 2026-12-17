@@ -11,7 +11,6 @@ class Solver:
         self.target_spacings = np.full(self.num_slits, period_width / self.num_slits)
         
         # Precompute alphas for N slits
-        # Pattern per slit: [Base (0.5), Tip (2.0), Base (0.5)]
         self.alphas = []
         for i in range(self.num_slits):
             self.alphas.extend([0.5, 2.0, 0.5])
@@ -19,11 +18,9 @@ class Solver:
 
     def get_prevertices(self, params):
         """Reconstructs prevertices from interval parameters."""
-        params = np.abs(params) # Enforce positivity
+        params = np.abs(params) 
         intervals = []
         for i in range(self.num_slits):
-            # Symmetric slit assumption: [width, width, gap]
-            # This ensures the Tip is exactly in the middle of the two Bases in the w-plane
             intervals.extend([params[2*i], params[2*i], params[2*i+1]])
             
         # Normalize to exactly PI (Canonical Period)
@@ -49,12 +46,8 @@ class Solver:
         for i, theta in enumerate(prevertices):
             exponent = self.alphas[i] - 1.0
             
-            # Distance : |sin(z - theta)|
             sin_dist = np.abs(np.sin(z - theta))
             
-            # If this prevertex is one of our integration endpoints, remove the singularity
-            # by dividing out the linear term |z-theta|.
-            # We use the fact that sin(x)/x -> 1 as x -> 0.
             if i == exclude_idx_L or i == exclude_idx_R:
                 linear_dist = np.abs(z - theta)
                 with np.errstate(divide='ignore', invalid='ignore'):
